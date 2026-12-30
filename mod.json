@@ -4,6 +4,7 @@
   "author": "YourName",
   "version": "1.0.0",
   "description": "Official template for BB+ ModLoader mods.",
+  "icon": "icon.png",
   "entry": "main.lua",
   "native_lib": "libmod.so",
   "assets_dir": "assets"
