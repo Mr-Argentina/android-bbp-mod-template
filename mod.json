@@ -1,0 +1,7 @@
+{
+  "id": "my_mod",
+  "name": "My Mod",
+  "author": "GitHub-User",
+  "version": "1.0.0",
+  "entry": "main.lua"
+}
