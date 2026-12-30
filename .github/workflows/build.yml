@@ -1,0 +1,50 @@
+name: Build .bbpaml Mod
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26d
+
+      - name: Build Native C++ (arm64-v8a & armeabi-v7a)
+        run: |
+          NDK_PATH="${{ steps.setup-ndk.outputs.ndk-path }}"
+          TOOLCHAIN="$NDK_PATH/build/cmake/android.toolchain.cmake"
+          
+          for ABI in arm64-v8a armeabi-v7a; do
+            cmake -B build/$ABI \
+              -DCMAKE_TOOLCHAIN_FILE=$TOOLCHAIN \
+              -DANDROID_ABI=$ABI \
+              -DANDROID_PLATFORM=android-26
+            cmake --build build/$ABI
+            mkdir -p package/lib/$ABI
+            cp build/$ABI/libmod.so package/lib/$ABI/
+          done
+
+      - name: Package .bbpaml File
+        run: |
+          cp mod.json package/
+          cp main.lua package/
+          if [ -d "assets" ]; then
+            cp -r assets package/
+          fi
+          cd package
+          zip -r ../mod.bbpaml .
+
+      - name: Upload .bbpaml Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-package
+          path: mod.bbpaml
