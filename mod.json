@@ -1,7 +1,10 @@
 {
   "id": "my_mod",
   "name": "My Mod",
-  "author": "GitHub-User",
+  "author": "YourName",
   "version": "1.0.0",
-  "entry": "main.lua"
+  "description": "Official template for BB+ ModLoader mods.",
+  "entry": "main.lua",
+  "native_lib": "libmod.so",
+  "assets_dir": "assets"
 }
